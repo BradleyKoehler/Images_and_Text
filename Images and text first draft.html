@@ -1,0 +1,105 @@
+<!doctype html>    
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Images and Texts 02</title>
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .viewer {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    #mainImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .text-overlay {
+      position: absolute;
+      bottom: 10%;
+      width: 100%;
+      text-align: center;
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .description {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      opacity: 0.85;
+    }
+  </style>
+
+  <!-- Optional: Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="viewer">
+    <img id="mainImage" onclick="changeContent()" src="images/image0.jpeg" alt="first"/>
+    
+    <!-- Text overlay -->
+    <div class="text-overlay">
+      <p class="description" id="mainText">Companionship</p>
+      <p class="subtitle" id="subText"></p>
+    </div>
+  </div>
+
+  <script>
+    const images = [
+      "images/image0.jpeg",
+      "images/image1.jpeg",
+      "images/image3.jpeg",
+      "images/image5.jpeg",
+      "images/image4.jpeg",
+      "images/image2.jpeg", 
+      "images/image6.jpeg", 
+      "images/image14.jpeg",
+      "images/image15.jpeg", 
+      "images/image17.jpeg"
+    ];
+
+    const words = [
+      { main: "Companionship", sub: "something everyone needs" },
+      { main: "Joy", sub: "happens in even the smallest moments" },
+      { main: "Intimacy", sub: "built through trust and understanding" },
+      { main: "Openness", sub: "not scared of being youself" },         mn     nn n nnnv        
+      { main: "Friendliness", sub: "something that says, you are welcome here"    s eyes" },
+      { main: "Hilarity", sub: "when laughter can’t be contained" },
+      { main: "Humor", sub: "it’s how we cope, connect, and laugh" },
+      { main: "Vulnerability", sub: "letting your guard down and knowing it’s okay" }
+    ];
+
+    let index = 0;	           
+
+    function changeContent() {
+      index = (index + 1) % images.length;
+      document.getElementById("mainImage").src = images[index];
+      document.getElementById("mainText").innerText = words[index].main;
+      document.getElementById("subText").innerText = words[index].sub;
+    }
+  </script>
+</body>
+</html>
